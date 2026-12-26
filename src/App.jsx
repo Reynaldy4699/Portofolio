@@ -89,10 +89,10 @@ export default function App() {
           <div className="intro">
             <p className="availability"><span />{id ? 'Terbuka untuk peluang kerja' : 'Open to work'}</p>
             <h1 id="name">{profileInfo.fullName}</h1>
-            <p className="hero-role">{id ? 'Pengembang perangkat lunak' : 'Software Developer'}</p>
+            <p className="hero-role">{id ? 'Pengembang Full-Stack' : 'Full-Stack Developer'}</p>
             <p className="hero-summary">{id
-              ? 'Saya membangun aplikasi mobile dan web, dari aplikasi Flutter dengan pembayaran terintegrasi hingga sistem kasir dan portal properti.'
-              : 'I build mobile and web applications, with work spanning Flutter apps with integrated payments, desktop point-of-sale systems, and real estate portals.'}</p>
+              ? 'Saya mengembangkan frontend dan backend aplikasi web. Proyek saya juga mencakup aplikasi Flutter dengan integrasi pembayaran, sistem kasir desktop, dan portal properti.'
+              : 'I build web applications across the frontend and backend. My projects also include Flutter apps with integrated payments, desktop point-of-sale systems, and real estate portals.'}</p>
             <div className="actions">
               <a className="button primary" href="#projects">{id ? 'Lihat proyek' : 'Explore work'} <ArrowDown size={16} /></a>
               <a className="button" href={profileInfo.cvUrl} download>{id ? 'Unduh CV' : 'Download CV'} <ArrowDownToLine size={16} /></a>
