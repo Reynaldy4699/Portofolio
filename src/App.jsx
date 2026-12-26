@@ -1,4 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import {
   Bot,
   Smartphone,
@@ -17,53 +21,14 @@ import {
   Sparkles,
   FolderGit2,
 } from 'lucide-react';
-import { profileInfo, translations } from './data/portfolioData';
+import { featuredBadges, profileInfo, translations } from './data/portfolioData';
 
-function TickerStrip({ items, reverse = false }) {
-  const repeated = [...items, ...items, ...items, ...items];
-  return (
-    <div className={`ticker-strip ${reverse ? 'reverse-strip' : ''}`}>
-      <div className={`ticker-track ${reverse ? 'reverse' : ''}`}>
-        {repeated.map((text, idx) => (
-          <span className="ticker-item" key={idx}>
-            <span>{text}</span>
-            <span className="ticker-sep" />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SectionKineticBg({ words }) {
-  const row1 = [...words, ...words, ...words, ...words];
-  const row2 = [...words].reverse();
-  const repeatedRow2 = [...row2, ...row2, ...row2, ...row2];
-
-  return (
-    <div className="bg-kinetic-layer" aria-hidden="true">
-      <div className="bg-kinetic-row left">
-        {row1.map((w, i) => (
-          <span className="bg-kinetic-word" key={`r1-${i}`}>
-            {w}
-          </span>
-        ))}
-      </div>
-      <div className="bg-kinetic-row right">
-        {repeatedRow2.map((w, i) => (
-          <span className="bg-kinetic-word" key={`r2-${i}`}>
-            {w}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [lang, setLang] = useState('en');
   const [theme, setTheme] = useState('dark');
-  const [scrollPct, setScrollPct] = useState(38);
+  const [scrollPct, setScrollPct] = useState(0);
 
   const t = translations[lang];
 
@@ -77,15 +42,54 @@ export default function App() {
       const docHeight =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
       if (docHeight <= 0) {
-        setScrollPct(38);
+        setScrollPct(0);
       } else {
-        const pct = Math.min(100, Math.max(8, Math.round((scrollTop / docHeight) * 100)));
+        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100)));
         setScrollPct(pct);
       }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const motion = gsap.matchMedia();
+
+    motion.add('(prefers-reduced-motion: no-preference)', (context) => {
+      gsap.utils.toArray('[data-reveal]').forEach((element) => {
+        ScrollTrigger.create({
+          trigger: element,
+          start: 'top 92%',
+          once: true,
+          onEnter: context.add(null, () => {
+            if (element.matches(':focus-within')) return;
+
+            gsap.from(element, {
+              y: 12,
+              opacity: 0.7,
+              duration: 0.5,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            });
+          }),
+        });
+      });
+    });
+
+    motion.add('(prefers-reduced-motion: no-preference) and (pointer: fine)', () => {
+      const lenis = new Lenis({ lerp: 0.14 });
+      const tick = (seconds) => lenis.raf(seconds * 1000);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(tick);
+
+      return () => {
+        gsap.ticker.remove(tick);
+        lenis.destroy();
+      };
+    });
+
+    return () => motion.revert();
   }, []);
 
   const toggleLang = () => {
@@ -112,9 +116,6 @@ export default function App() {
     }
   };
 
-  const contactLine1 = [...t.contact.marqueeRow1, ...t.contact.marqueeRow1, ...t.contact.marqueeRow1];
-  const contactLine2 = [...t.contact.marqueeRow2, ...t.contact.marqueeRow2, ...t.contact.marqueeRow2];
-  const contactLine3 = [...t.contact.marqueeRow3, ...t.contact.marqueeRow3, ...t.contact.marqueeRow3];
 
   return (
     <div className="app-shell">
@@ -191,7 +192,18 @@ export default function App() {
 
             <div className="hero-dossier-card">
               {/* Left Column: Portrait Photo */}
-              <div className="hero-photo-column">
+              <div
+                className="hero-photo-column"
+                onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
+                  if (pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                  const bounds = currentTarget.getBoundingClientRect();
+                  const horizontal = (clientX - bounds.left) / bounds.width - 0.5;
+                  const vertical = (clientY - bounds.top) / bounds.height - 0.5;
+                  currentTarget.style.setProperty('--portrait-tilt', `rotateX(${-vertical * 7}deg) rotateY(${horizontal * 7}deg)`);
+                }}
+                onPointerLeave={({ currentTarget }) => currentTarget.style.removeProperty('--portrait-tilt')}
+              >
                 <img
                   src={profileInfo.photoUrl}
                   alt={profileInfo.fullName}
@@ -202,7 +214,6 @@ export default function App() {
               {/* Right Column: Green & Light Blue ZZZ Dossier Block */}
               <div className="hero-info-column">
                 <div>
-                  <div className="hero-agent-tag">{t.hero.agentTag}</div>
                   <h1 className="hero-name-title">{profileInfo.fullName}</h1>
 
                   <div className="hero-role-chips">
@@ -258,27 +269,21 @@ export default function App() {
           </div>
         </section>
 
-        {/* ZZZ Kinetic Ticker Tape 1 (Left & Right) */}
-        <TickerStrip items={t.hero.marqueeTop} />
-        <TickerStrip items={t.hero.marqueeBottom} reverse />
 
         {/* 01. ABOUT ME SECTION */}
         <section id="about" className="section-wrapper">
-          <SectionKineticBg words={t.about.marqueeBg} />
           <div className="section-container">
-            <div className="section-header">
-              <span className="section-tag">{t.about.tag}</span>
+            <div className="section-header" data-reveal>
               <h2 className="section-title">{t.about.title}</h2>
             </div>
 
-            <div className="about-card">
+            <div className="about-card" data-reveal>
               <p className="about-summary-text">{t.about.summary}</p>
             </div>
 
             <div className="about-highlights-grid">
               {t.about.highlights.map((hl) => (
                 <div className="highlight-box" key={hl.code}>
-                  <span className="highlight-code">{hl.code}</span>
                   <h3 className="highlight-title">{hl.label}</h3>
                   <p className="highlight-desc">{hl.desc}</p>
                 </div>
@@ -289,22 +294,19 @@ export default function App() {
 
         {/* 02. SERVICES / WHAT I CAN DO */}
         <section id="services" className="section-wrapper">
-          <SectionKineticBg words={t.services.marqueeBg} />
           <div className="section-container">
-            <div className="section-header">
-              <span className="section-tag">{t.services.tag}</span>
+            <div className="section-header" data-reveal>
               <h2 className="section-title">{t.services.title}</h2>
               <p className="section-subtitle">{t.services.subtitle}</p>
             </div>
 
             <div className="services-grid">
               {t.services.items.map((srv) => (
-                <article className="service-card" key={srv.id}>
+                <article className="service-card" data-reveal key={srv.id}>
                   <div className="service-card-top">
                     <div className={`service-icon-box ${srv.accent}`}>
                       {renderServiceIcon(srv.icon)}
                     </div>
-                    <span className="service-id">{srv.id}</span>
                   </div>
                   <h3 className="service-title">{srv.title}</h3>
                   <ul className="service-list">
@@ -320,20 +322,17 @@ export default function App() {
 
         {/* 03. TECHNICAL SKILLS & TECH STACK */}
         <section id="skills" className="section-wrapper">
-          <SectionKineticBg words={t.skills.marqueeBg} />
           <div className="section-container">
-            <div className="section-header">
-              <span className="section-tag">{t.skills.tag}</span>
+            <div className="section-header" data-reveal>
               <h2 className="section-title">{t.skills.title}</h2>
               <p className="section-subtitle">{t.skills.subtitle}</p>
             </div>
 
             <div className="skills-grid">
               {t.skills.categories.map((cat) => (
-                <div className="skill-category-card" key={cat.code}>
+                <div className="skill-category-card" data-reveal key={cat.code}>
                   <div className={`skill-cat-header ${cat.accent}`}>
                     <span className="skill-cat-title">{cat.name}</span>
-                    <span className="skill-cat-code">{cat.code}</span>
                   </div>
                   <div className="skill-tags-wrap">
                     {cat.skills.map((sk) => (
@@ -348,25 +347,20 @@ export default function App() {
           </div>
         </section>
 
-        {/* ZZZ Kinetic Ticker Tape Divider */}
-        <TickerStrip items={t.projects.marqueeBg} />
 
         {/* 04. FEATURED PROJECTS */}
         <section id="projects" className="section-wrapper">
-          <SectionKineticBg words={t.projects.marqueeBg} />
           <div className="section-container">
-            <div className="section-header">
-              <span className="section-tag">{t.projects.tag}</span>
+            <div className="section-header" data-reveal>
               <h2 className="section-title">{t.projects.title}</h2>
               <p className="section-subtitle">{t.projects.subtitle}</p>
             </div>
 
             <div className="projects-stack">
               {t.projects.items.map((proj) => (
-                <article className="project-card" key={proj.id}>
+                <article className="project-card" data-reveal key={proj.id}>
                   <div className={`project-side-banner ${proj.accent}`}>
                     <div>
-                      <div className="project-id-giant">{proj.id}</div>
                       <span className="project-type-badge">{proj.badge}</span>
                     </div>
                     <div className="project-role-box">{proj.role}</div>
@@ -425,14 +419,12 @@ export default function App() {
 
         {/* 05. EDUCATION, CERTIFICATIONS & CREDLY */}
         <section id="credentials" className="section-wrapper">
-          <SectionKineticBg words={t.education.marqueeBg} />
           <div className="section-container">
-            <div className="section-header">
-              <span className="section-tag">{t.education.tag}</span>
+            <div className="section-header" data-reveal>
               <h2 className="section-title">{t.education.title}</h2>
             </div>
 
-            <div className="edu-credly-grid">
+            <div className="edu-credly-grid" data-reveal>
               {/* University Education Card */}
               <div className="edu-card">
                 <span className="edu-badge">
@@ -486,49 +478,30 @@ export default function App() {
               </div>
             </div>
 
-            <div className="certs-grid">
-              {t.education.certifications.map((cert) => (
-                <div className="cert-card" key={cert.code}>
-                  <span className="cert-issuer">
-                    {cert.code} // {cert.issuer}
-                  </span>
-                  <h4 className="cert-title">{cert.title}</h4>
-                  <p className="cert-detail">{cert.detail}</p>
-                </div>
+            <div className="certs-grid" data-reveal>
+              {featuredBadges.map((badge) => (
+                <article className="cert-card" key={badge.url}>
+                  <span className="cert-issuer">{badge.issuer}</span>
+                  <h4 className="cert-title">{badge.title}</h4>
+                  <a
+                    className="cert-verify"
+                    href={badge.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${lang === 'id' ? 'Verifikasi di Credly' : 'Verify on Credly'}: ${badge.title}`}
+                  >
+                    {lang === 'id' ? 'Verifikasi di Credly' : 'Verify on Credly'}
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 06. CONTACT SECTION — Matches Reference Image Bottom Block with ZZZ Moving Text */}
         <section id="contact" className="contact-zzz-section">
           {/* Giant Outlined Text Moving Left & Right in Background */}
-          <div className="contact-marquee-backdrop" aria-hidden="true">
-            <div className="contact-marquee-line move-left">
-              {contactLine1.map((word, idx) => (
-                <span className="contact-marquee-item" key={`c1-${idx}`}>
-                  {word}
-                </span>
-              ))}
-            </div>
-            <div className="contact-marquee-line move-right">
-              {contactLine2.map((word, idx) => (
-                <span className="contact-marquee-item" key={`c2-${idx}`}>
-                  {word}
-                </span>
-              ))}
-            </div>
-            <div className="contact-marquee-line move-left">
-              {contactLine3.map((word, idx) => (
-                <span className="contact-marquee-item" key={`c3-${idx}`}>
-                  {word}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="contact-inner">
-            <span className="contact-mono-tag">{t.contact.tag}</span>
+          <div className="contact-inner" data-reveal>
             <h2 className="contact-giant-heading">{t.contact.title}</h2>
             <p className="contact-subtitle">{t.contact.subtitle}</p>
 

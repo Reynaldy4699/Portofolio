@@ -1360,3 +1360,133 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Portfolio hierarchy and motion */
+.hero-info-column {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  gap: 28px;
+}
+
+.hero-info-column::after,
+.hero-photo-column::before {
+  content: none;
+}
+
+.hero-name-title {
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  text-shadow: none;
+}
+
+.hero-info-column :is(.hero-headline, .hero-subheadline) {
+  color: var(--text-secondary);
+}
+
+.hero-dossier-card,
+.project-card,
+.edu-card,
+.cert-card,
+.credly-spotlight-card {
+  border-width: 1px;
+  border-color: color-mix(in srgb, var(--text-primary) 22%, transparent);
+  box-shadow: none;
+}
+
+.project-card:hover {
+  transform: none;
+  border-color: var(--accent-green);
+  box-shadow: none;
+}
+
+.section-wrapper,
+.contact-zzz-section {
+  scroll-margin-top: 100px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo-column {
+    animation: portrait-enter 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-info-column > div {
+    animation: content-enter 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-info-column > div + div {
+    animation-delay: 100ms;
+  }
+}
+
+@keyframes portrait-enter {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes content-enter {
+  from { opacity: 0.55; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .app-shell *,
+  .app-shell *::before,
+  .app-shell *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.cert-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-block: 0.5rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-dossier-card .hero-photo-column:hover .hero-photo-img {
+    transform: perspective(850px) var(--portrait-tilt, rotateX(0deg)) scale(1.06);
+  }
+
+  .hero-dossier-card:not(:has(.hero-photo-column:hover)) .hero-photo-img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-dossier-card:hover .hero-photo-img {
+    transform: none;
+  }
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+@media (max-width: 640px) {
+  .hero-photo-column {
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+  }
+
+  .hero-photo-img {
+    min-height: 0;
+  }
+}
