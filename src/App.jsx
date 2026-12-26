@@ -89,7 +89,9 @@ export default function App() {
           <div className="intro">
             <p className="availability"><span />{id ? 'Terbuka untuk peluang kerja' : 'Open to work'}</p>
             <h1 id="name">{profileInfo.fullName}</h1>
-            <p className="hero-role">{id ? 'Pengembang Full-Stack' : 'Full-Stack Developer'}</p>
+            <p className="hero-role">
+              {id ? 'Pengembang Full-Stack & Perangkat Lunak' : 'Full-Stack & Software Developer'}
+            </p>
             <p className="hero-summary">{id
               ? 'Saya mengembangkan frontend dan backend aplikasi web. Proyek saya juga mencakup aplikasi Flutter dengan integrasi pembayaran, sistem kasir desktop, dan portal properti.'
               : 'I build web applications across the frontend and backend. My projects also include Flutter apps with integrated payments, desktop point-of-sale systems, and real estate portals.'}</p>

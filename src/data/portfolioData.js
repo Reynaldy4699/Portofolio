@@ -245,7 +245,7 @@ export const translations = {
         'Production systems, AI-powered real estate portals, interactive mobile simulations, and custom POS software.',
       marqueeBg: [
         'FEATURED PROJECTS',
-        'SPROUT TYCOON',
+        'PAWSTEAD TYCOON',
         'TOKO GEMBIRA',
         'JUANDA CITY PARK AI',
       ],
@@ -257,7 +257,7 @@ export const translations = {
           id: 'PRJ-01',
           badge: 'MOBILE GAME & FINTECH',
           accent: 'green',
-          title: 'Sprout Tycoon – 2D Mobile Simulation & Idle Farming Game',
+          title: 'Pawstead Tycoon – 2D Mobile Simulation & Idle Farming Game',
           role: 'Lead Developer (Undergraduate Thesis Project)',
           techStack: ['Flutter', 'Dart', 'Flame Engine', 'Firebase', 'Midtrans API (QRIS)'],
           description:
@@ -573,7 +573,7 @@ export const translations = {
         'Sistem produksi, portal real estate berbantuan AI, game simulasi mobile interaktif, dan sistem kasir desktop.',
       marqueeBg: [
         'PROYEK UNGGULAN',
-        'SPROUT TYCOON',
+        'PAWSTEAD TYCOON',
         'TOKO GEMBIRA',
         'JUANDA CITY PARK AI',
       ],
@@ -585,7 +585,7 @@ export const translations = {
           id: 'PRJ-01',
           badge: 'GAME MOBILE & FINTECH',
           accent: 'green',
-          title: 'Sprout Tycoon – Game Simulasi 2D & Idle Farming Mobile',
+          title: 'Pawstead Tycoon – Game Simulasi 2D & Idle Farming Mobile',
           role: 'Lead Developer (Proyek Tugas Akhir / Skripsi)',
           techStack: ['Flutter', 'Dart', 'Flame Engine', 'Firebase', 'Midtrans API (QRIS)'],
           description:
