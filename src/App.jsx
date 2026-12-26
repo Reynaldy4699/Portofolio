@@ -28,6 +28,26 @@ export default function App() {
     const motion = gsap.matchMedia();
 
     motion.add('(prefers-reduced-motion: no-preference)', (context) => {
+      ScrollTrigger.batch('.project', {
+        start: 'top 94%',
+        interval: 0.12,
+        batchMax: 3,
+        once: true,
+        onEnter: context.add(null, (projects) => {
+          const visibleProjects = projects.filter((project) => !project.matches(':focus-within'));
+          if (!visibleProjects.length) return;
+
+          gsap.from(visibleProjects, {
+            y: 22,
+            opacity: 0.45,
+            duration: 0.65,
+            stagger: 0.09,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          });
+        }),
+      });
+
       gsap.utils.toArray('[data-reveal]').forEach((element) => {
         ScrollTrigger.create({
           trigger: element,
@@ -111,7 +131,7 @@ export default function App() {
             <h2 data-reveal>{id ? 'Proyek pilihan' : 'Selected work'}</h2>
             <div className="projects-list">
               {t.projects.items.map((project) => (
-                <article className="project" data-reveal key={project.id}>
+                <article className="project" key={project.id}>
                   <div className="project-meta">
                     <span>{project.badge}</span>
                     <p>{project.role}</p>
@@ -121,8 +141,10 @@ export default function App() {
                     <p>{project.description}</p>
                     <details onToggle={() => ScrollTrigger.refresh()}>
                       <summary>{id ? 'Fitur dan teknologi' : 'Features and technology'} <ChevronDown size={16} /></summary>
-                      <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-                      <p className="tech-line">{project.techStack.join(' · ')}</p>
+                      <div className="project-details">
+                        <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                        <p className="tech-line">{project.techStack.join(' · ')}</p>
+                      </div>
                     </details>
                     {project.liveUrl && (
                       <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">
