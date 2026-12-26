@@ -2,7 +2,7 @@
 
 **AI-Augmented Full-Stack & Mobile App Developer | Software Engineer**  
 📍 Surabaya, East Java, Indonesia  
-🌐 **Live Portfolio:** [reynaldy4699.github.io](https://reynaldy4699.github.io/)  
+🌐 **Live Portfolio:** [reynaldy4699.github.io/Portofolio/](https://reynaldy4699.github.io/Portofolio/)  
 🏅 **Verified Credentials:** [credly.com/users/rey-kamadjaya](https://www.credly.com/users/rey-kamadjaya)
 
 ---
@@ -55,5 +55,5 @@ I am a Software Developer and Informatics graduate (**Sarjana Komputer / S.Kom.*
 
 - **Email:** [reykamadjaya@gmail.com](mailto:reykamadjaya@gmail.com)
 - **Phone / WhatsApp:** [+62 813-5300-2672](https://wa.me/6281353002672)
-- **Portfolio Website:** [https://reynaldy4699.github.io/](https://reynaldy4699.github.io/)
+- **Portfolio Website:** [https://reynaldy4699.github.io/Portofolio/](https://reynaldy4699.github.io/Portofolio/)
 - **Credly Profile:** [https://www.credly.com/users/rey-kamadjaya](https://www.credly.com/users/rey-kamadjaya)
