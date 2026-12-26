@@ -1490,3 +1490,80 @@ html.lenis {
     min-height: 0;
   }
 }
+
+.section-wrapper {
+  padding-block: clamp(30px, 4vw, 52px);
+}
+
+.section-header {
+  margin-bottom: 20px;
+}
+
+.hero-section {
+  padding-bottom: clamp(28px, 4vw, 48px);
+}
+
+.contact-zzz-section {
+  padding-block: clamp(34px, 5vw, 64px);
+}
+
+.projects-stack {
+  gap: 16px;
+}
+
+.project-main-body {
+  padding: clamp(16px, 2.5vw, 26px);
+}
+
+.portfolio-details {
+  border-top: 1px solid color-mix(in srgb, var(--text-primary) 22%, transparent);
+}
+
+.portfolio-details summary {
+  padding-block: 10px;
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.portfolio-details summary:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.project-details-body {
+  display: grid;
+  gap: 16px;
+  padding-block: 6px 12px;
+}
+
+@media (max-width: 992px) {
+  .project-side-banner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+
+  .project-type-badge,
+  .project-role-box {
+    margin-top: 0;
+  }
+
+  .project-role-box {
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .certs-grid {
+    gap: 10px;
+  }
+
+  .cert-card {
+    padding: 12px 16px;
+    gap: 4px;
+  }
+}

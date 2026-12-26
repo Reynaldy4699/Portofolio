@@ -309,11 +309,14 @@ export default function App() {
                     </div>
                   </div>
                   <h3 className="service-title">{srv.title}</h3>
-                  <ul className="service-list">
-                    {srv.points.map((pt, i) => (
-                      <li key={i}>{pt}</li>
-                    ))}
-                  </ul>
+                  <details className="portfolio-details">
+                    <summary>{lang === 'id' ? 'Lihat cakupan layanan' : 'View service scope'}</summary>
+                    <ul className="service-list">
+                      {srv.points.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </details>
                 </article>
               ))}
             </div>
@@ -372,31 +375,28 @@ export default function App() {
                       <p className="project-desc">{proj.description}</p>
                     </div>
 
-                    <div>
-                      <span className="project-features-label">
-                        {t.projects.keyFeaturesLabel}
-                      </span>
-                      <ul className="project-features-list">
-                        {proj.features.map((feat, i) => (
-                          <li key={i}>{feat}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="project-footer-row">
-                      <div>
-                        <span className="project-tech-label">{t.projects.techStackLabel}</span>
-                        <div className="project-tech-chips">
-                          {proj.techStack.map((tech) => (
-                            <span className="project-tech-chip" key={tech}>
-                              {tech}
-                            </span>
+                    <details className="portfolio-details">
+                      <summary>{lang === 'id' ? 'Lihat detail proyek' : 'View project details'}</summary>
+                      <div className="project-details-body">
+                        <h4 className="project-features-label">{t.projects.keyFeaturesLabel}</h4>
+                        <ul className="project-features-list">
+                          {proj.features.map((feat, i) => (
+                            <li key={i}>{feat}</li>
                           ))}
+                        </ul>
+                        <div>
+                          <h4 className="project-tech-label">{t.projects.techStackLabel}</h4>
+                          <div className="project-tech-chips">
+                            {proj.techStack.map((tech) => (
+                              <span className="project-tech-chip" key={tech}>{tech}</span>
+                            ))}
+                          </div>
                         </div>
                       </div>
+                    </details>
 
-                      {proj.liveUrl && (
-                        <div style={{ marginTop: '16px' }}>
+                    {proj.liveUrl && (
+                      <div className="project-footer-row">
                           <a
                             href={proj.liveUrl}
                             target="_blank"
@@ -407,9 +407,8 @@ export default function App() {
                             <span>{t.projects.liveSiteBtn}</span>
                             <ExternalLink size={14} />
                           </a>
-                        </div>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
                 </article>
               ))}
