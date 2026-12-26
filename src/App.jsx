@@ -1,57 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
-import {
-  Bot,
-  Smartphone,
-  Globe,
-  Terminal,
-  Cpu,
-  Mail,
-  Phone,
-  Award,
-  ExternalLink,
-  Sun,
-  Moon,
-  Languages,
-  GraduationCap,
-  MapPin,
-  Sparkles,
-  FolderGit2,
-} from 'lucide-react';
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, ChevronDown, Mail, MapPin, Moon, Sun } from 'lucide-react';
 import { featuredBadges, profileInfo, translations } from './data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [lang, setLang] = useState('en');
-  const [theme, setTheme] = useState('dark');
-  const [scrollPct, setScrollPct] = useState(0);
-
+  const [theme, setTheme] = useState('light');
+  const id = lang === 'id';
   const t = translations[lang];
+  const education = t.education.eduCard;
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.lang = lang;
+    ScrollTrigger.refresh();
+  }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      if (docHeight <= 0) {
-        setScrollPct(0);
-      } else {
-        const pct = Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100)));
-        setScrollPct(pct);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const motion = gsap.matchMedia();
@@ -92,322 +63,69 @@ export default function App() {
     return () => motion.revert();
   }, []);
 
-  const toggleLang = () => {
-    setLang((prev) => (prev === 'en' ? 'id' : 'en'));
-  };
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  const renderServiceIcon = (iconName) => {
-    switch (iconName) {
-      case 'bot':
-        return <Bot size={26} strokeWidth={2.4} />;
-      case 'smartphone':
-        return <Smartphone size={26} strokeWidth={2.4} />;
-      case 'globe':
-        return <Globe size={26} strokeWidth={2.4} />;
-      case 'terminal':
-        return <Terminal size={26} strokeWidth={2.4} />;
-      case 'cpu':
-      default:
-        return <Cpu size={26} strokeWidth={2.4} />;
-    }
-  };
-
-
   return (
-    <div className="app-shell">
-      {/* Top Progress Bar (matches reference screenshot top bar) */}
-      <div className="top-progress-shell" aria-hidden="true">
-        <div className="top-progress-track">
-          <div className="top-progress-fill" style={{ width: `${scrollPct}%` }} />
-        </div>
-      </div>
-
-      {/* Sticky ZZZ HUD Navbar */}
-      <header className="zzz-navbar">
-        <div className="zzz-navbar-inner">
-          <a href="#top" className="brand-badge">
-            <span className="brand-pill">RK // AI</span>
-            <span>REYNARD KAMADJAJA</span>
-          </a>
-
-          <nav className="nav-links" aria-label="Primary Navigation">
-            <a href="#about" className="nav-link">
-              {t.nav.about}
-            </a>
-            <a href="#services" className="nav-link">
-              {t.nav.services}
-            </a>
-            <a href="#skills" className="nav-link">
-              {t.nav.skills}
-            </a>
-            <a href="#projects" className="nav-link">
-              {t.nav.projects}
-            </a>
-            <a href="#credentials" className="nav-link">
-              {t.nav.credentials}
-            </a>
-            <a href="#contact" className="nav-link">
-              {t.nav.contact}
-            </a>
+    <>
+      <a className="skip-link" href="#top">{id ? 'Ke konten utama' : 'Skip to content'}</a>
+      <header className="site-header">
+        <div className="wrap header-inner">
+          <a className="wordmark" href="#top">Reynard<span>.</span></a>
+          <nav aria-label={id ? 'Navigasi utama' : 'Main navigation'}>
+            <a href="#projects">{id ? 'Proyek' : 'Work'}</a>
+            <a href="#about">{id ? 'Profil' : 'About'}</a>
+            <a href="#credentials">{id ? 'Kredensial' : 'Credentials'}</a>
+            <a href="#contact">{id ? 'Kontak' : 'Contact'}</a>
           </nav>
-
-          <div className="nav-controls">
-            <button
-              type="button"
-              onClick={toggleLang}
-              className="control-btn lang-btn"
-              title="Switch Language (English / Bahasa Indonesia)"
-              aria-label="Switch Language"
-            >
-              <Languages size={16} />
-              <span>{lang === 'en' ? 'EN ▸ ID' : 'ID ▸ EN'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="control-btn"
-              title="Toggle Dark / Light Mode"
-              aria-label="Toggle Dark or Light Mode"
-            >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-              <span>{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
+          <div className="preferences">
+            <button type="button" onClick={() => setLang(id ? 'en' : 'id')} aria-label={id ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'}>{id ? 'EN' : 'ID'}</button>
+            <button type="button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={id ? 'Ganti tema' : 'Switch color theme'}>
+              {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* HERO SECTION — Split Card like Reference Image */}
       <main id="top">
-        <section className="hero-section">
-          <div className="section-container">
-            <div className="status-pill-bar">
-              <span className="status-dot" />
-              <span>{t.statusBadge}</span>
+        <section className="wrap hero" aria-labelledby="name">
+          <div className="intro">
+            <p className="availability"><span />{id ? 'Terbuka untuk peluang kerja' : 'Open to work'}</p>
+            <h1 id="name">{profileInfo.fullName}</h1>
+            <p className="hero-role">{id ? 'Pengembang perangkat lunak' : 'Software Developer'}</p>
+            <p className="hero-summary">{id
+              ? 'Saya membangun aplikasi mobile dan web, dari aplikasi Flutter dengan pembayaran terintegrasi hingga sistem kasir dan portal properti.'
+              : 'I build mobile and web applications, with work spanning Flutter apps with integrated payments, desktop point-of-sale systems, and real estate portals.'}</p>
+            <div className="actions">
+              <a className="button primary" href="#projects">{id ? 'Lihat proyek' : 'Explore work'} <ArrowDown size={16} /></a>
+              <a className="button" href={profileInfo.cvUrl} download>{id ? 'Unduh CV' : 'Download CV'} <ArrowDownToLine size={16} /></a>
             </div>
-
-            <div className="hero-dossier-card">
-              {/* Left Column: Portrait Photo */}
-              <div
-                className="hero-photo-column"
-                onPointerMove={({ currentTarget, clientX, clientY, pointerType }) => {
-                  if (pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-                  const bounds = currentTarget.getBoundingClientRect();
-                  const horizontal = (clientX - bounds.left) / bounds.width - 0.5;
-                  const vertical = (clientY - bounds.top) / bounds.height - 0.5;
-                  currentTarget.style.setProperty('--portrait-tilt', `rotateX(${-vertical * 7}deg) rotateY(${horizontal * 7}deg)`);
-                }}
-                onPointerLeave={({ currentTarget }) => currentTarget.style.removeProperty('--portrait-tilt')}
-              >
-                <img
-                  src={profileInfo.photoUrl}
-                  alt={profileInfo.fullName}
-                  className="hero-photo-img"
-                />
-              </div>
-
-              {/* Right Column: Green & Light Blue ZZZ Dossier Block */}
-              <div className="hero-info-column">
-                <div>
-                  <h1 className="hero-name-title">{profileInfo.fullName}</h1>
-
-                  <div className="hero-role-chips">
-                    <span className="hero-chip">{t.hero.roleBadge}</span>
-                    <span className="hero-chip blue-chip">{t.hero.degreeBadge}</span>
-                  </div>
-
-                  <p className="hero-headline">{t.hero.headline}</p>
-                  <p className="hero-subheadline">{t.hero.subheadline}</p>
-                </div>
-
-                <div>
-                  <div className="hero-stats-grid">
-                    {t.hero.stats.map((st, idx) => (
-                      <div className="hero-stat-box" key={idx}>
-                        <span className="hero-stat-label">{st.label}</span>
-                        <span className="hero-stat-value">{st.value}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="hero-cta-row">
-                    <a href="#projects" className="zzz-btn primary">
-                      <FolderGit2 size={17} />
-                      <span>{t.hero.ctaProjects}</span>
-                    </a>
-                    <a
-                      href={profileInfo.cvUrl}
-                      download="CV_Reynard_Kamadjaja.pdf"
-                      className="zzz-btn secondary"
-                    >
-                      <Sparkles size={17} />
-                      <span>{t.hero.ctaDownloadCv}</span>
-                    </a>
-                    <a href="#contact" className="zzz-btn secondary">
-                      <Mail size={17} />
-                      <span>{t.hero.ctaContact}</span>
-                    </a>
-                    <a
-                      href={profileInfo.credlyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="zzz-btn credly"
-                    >
-                      <Award size={17} />
-                      <span>{t.hero.ctaCredly}</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <p className="location"><MapPin size={16} /> {id ? 'Surabaya, Indonesia' : profileInfo.location}</p>
           </div>
+          <figure className="portrait">
+            <img src={profileInfo.photoUrl} alt={profileInfo.fullName} width="460" height="560" fetchPriority="high" />
+          </figure>
         </section>
 
-
-        {/* 01. ABOUT ME SECTION */}
-        <section id="about" className="section-wrapper">
-          <div className="section-container">
-            <div className="section-header" data-reveal>
-              <h2 className="section-title">{t.about.title}</h2>
-            </div>
-
-            <div className="about-card" data-reveal>
-              <p className="about-summary-text">{t.about.summary}</p>
-            </div>
-
-            <div className="about-highlights-grid">
-              {t.about.highlights.map((hl) => (
-                <div className="highlight-box" key={hl.code}>
-                  <h3 className="highlight-title">{hl.label}</h3>
-                  <p className="highlight-desc">{hl.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 02. SERVICES / WHAT I CAN DO */}
-        <section id="services" className="section-wrapper">
-          <div className="section-container">
-            <div className="section-header" data-reveal>
-              <h2 className="section-title">{t.services.title}</h2>
-              <p className="section-subtitle">{t.services.subtitle}</p>
-            </div>
-
-            <div className="services-grid">
-              {t.services.items.map((srv) => (
-                <article className="service-card" data-reveal key={srv.id}>
-                  <div className="service-card-top">
-                    <div className={`service-icon-box ${srv.accent}`}>
-                      {renderServiceIcon(srv.icon)}
-                    </div>
+        <section id="projects" className="band">
+          <div className="wrap">
+            <h2 data-reveal>{id ? 'Proyek pilihan' : 'Selected work'}</h2>
+            <div className="projects-list">
+              {t.projects.items.map((project) => (
+                <article className="project" data-reveal key={project.id}>
+                  <div className="project-meta">
+                    <span>{project.badge}</span>
+                    <p>{project.role}</p>
                   </div>
-                  <h3 className="service-title">{srv.title}</h3>
-                  <details className="portfolio-details">
-                    <summary>{lang === 'id' ? 'Lihat cakupan layanan' : 'View service scope'}</summary>
-                    <ul className="service-list">
-                      {srv.points.map((pt, i) => (
-                        <li key={i}>{pt}</li>
-                      ))}
-                    </ul>
-                  </details>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 03. TECHNICAL SKILLS & TECH STACK */}
-        <section id="skills" className="section-wrapper">
-          <div className="section-container">
-            <div className="section-header" data-reveal>
-              <h2 className="section-title">{t.skills.title}</h2>
-              <p className="section-subtitle">{t.skills.subtitle}</p>
-            </div>
-
-            <div className="skills-grid">
-              {t.skills.categories.map((cat) => (
-                <div className="skill-category-card" data-reveal key={cat.code}>
-                  <div className={`skill-cat-header ${cat.accent}`}>
-                    <span className="skill-cat-title">{cat.name}</span>
-                  </div>
-                  <div className="skill-tags-wrap">
-                    {cat.skills.map((sk) => (
-                      <span className="skill-pill" key={sk}>
-                        {sk}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-
-        {/* 04. FEATURED PROJECTS */}
-        <section id="projects" className="section-wrapper">
-          <div className="section-container">
-            <div className="section-header" data-reveal>
-              <h2 className="section-title">{t.projects.title}</h2>
-              <p className="section-subtitle">{t.projects.subtitle}</p>
-            </div>
-
-            <div className="projects-stack">
-              {t.projects.items.map((proj) => (
-                <article className="project-card" data-reveal key={proj.id}>
-                  <div className={`project-side-banner ${proj.accent}`}>
-                    <div>
-                      <span className="project-type-badge">{proj.badge}</span>
-                    </div>
-                    <div className="project-role-box">{proj.role}</div>
-                  </div>
-
-                  <div className="project-main-body">
-                    <div>
-                      <h3 className="project-title">{proj.title}</h3>
-                      <p className="project-desc">{proj.description}</p>
-                    </div>
-
-                    <details className="portfolio-details">
-                      <summary>{lang === 'id' ? 'Lihat detail proyek' : 'View project details'}</summary>
-                      <div className="project-details-body">
-                        <h4 className="project-features-label">{t.projects.keyFeaturesLabel}</h4>
-                        <ul className="project-features-list">
-                          {proj.features.map((feat, i) => (
-                            <li key={i}>{feat}</li>
-                          ))}
-                        </ul>
-                        <div>
-                          <h4 className="project-tech-label">{t.projects.techStackLabel}</h4>
-                          <div className="project-tech-chips">
-                            {proj.techStack.map((tech) => (
-                              <span className="project-tech-chip" key={tech}>{tech}</span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
+                  <div>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <details onToggle={() => ScrollTrigger.refresh()}>
+                      <summary>{id ? 'Fitur dan teknologi' : 'Features and technology'} <ChevronDown size={16} /></summary>
+                      <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+                      <p className="tech-line">{project.techStack.join(' · ')}</p>
                     </details>
-
-                    {proj.liveUrl && (
-                      <div className="project-footer-row">
-                          <a
-                            href={proj.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="zzz-btn credly"
-                          >
-                            <Globe size={16} />
-                            <span>{t.projects.liveSiteBtn}</span>
-                            <ExternalLink size={14} />
-                          </a>
-                      </div>
+                    {project.liveUrl && (
+                      <a className="text-link" href={project.liveUrl} target="_blank" rel="noreferrer">
+                        {id ? 'Buka situs proyek' : 'Visit project website'} <ArrowUpRight size={16} />
+                      </a>
                     )}
                   </div>
                 </article>
@@ -416,81 +134,52 @@ export default function App() {
           </div>
         </section>
 
-        {/* 05. EDUCATION, CERTIFICATIONS & CREDLY */}
-        <section id="credentials" className="section-wrapper">
-          <div className="section-container">
-            <div className="section-header" data-reveal>
-              <h2 className="section-title">{t.education.title}</h2>
+        <section id="about" className="band wrap about">
+          <div data-reveal>
+            <h2>{id ? 'Tentang saya' : 'About me'}</h2>
+            <p>{id
+              ? 'Saya lulusan Informatika iSTTS di Surabaya. Pengalaman saya mencakup pengembangan aplikasi lintas platform, integrasi pembayaran, serta integrasi Gemini API untuk asisten di portal properti.'
+              : 'I’m an Informatics graduate from iSTTS in Surabaya. My experience includes cross-platform development, payment integrations, and using the Gemini API to build an assistant for a real estate portal.'}</p>
+            <h3>{id ? 'Pendidikan' : 'Education'}</h3>
+            <p><strong>{education.degree}</strong><br />{education.institution}<br />{education.graduation}</p>
+          </div>
+          <div data-reveal>
+            <h2>{id ? 'Keahlian' : 'Technical skills'}</h2>
+            <div id="skills" className="skills-list">
+              {t.skills.categories.map((category) => (
+                <details key={category.code} onToggle={() => ScrollTrigger.refresh()}>
+                  <summary>{category.name} <ChevronDown size={16} /></summary>
+                  <p>{category.skills.join(' · ')}</p>
+                </details>
+              ))}
             </div>
-
-            <div className="edu-credly-grid" data-reveal>
-              {/* University Education Card */}
-              <div className="edu-card">
-                <span className="edu-badge">
-                  <GraduationCap
-                    size={15}
-                    style={{ verticalAlign: 'middle', marginRight: '6px' }}
-                  />
-                  {t.education.eduCard.badge}
-                </span>
-                <h3 className="edu-degree">{t.education.eduCard.degree}</h3>
-                <p className="edu-inst">{t.education.eduCard.institution}</p>
-                <div className="edu-meta-row">
-                  <span className="edu-meta-pill">
-                    <MapPin size={14} style={{ verticalAlign: 'middle', marginRight: '4px' }} />
-                    {t.education.eduCard.location}
-                  </span>
-                  <span className="edu-meta-pill">{t.education.eduCard.graduation}</span>
-                  {t.education.eduCard.details && (
-                    <span className="edu-meta-pill">{t.education.eduCard.details}</span>
-                  )}
+            <details id="services" className="services" onToggle={() => ScrollTrigger.refresh()}>
+              <summary>{id ? 'Cakupan layanan' : 'Services'} <ChevronDown size={16} /></summary>
+              {t.services.items.map((service) => (
+                <div key={service.id}>
+                  <h3>{service.title}</h3>
+                  <ul>{service.points.map((point) => <li key={point}>{point}</li>)}</ul>
                 </div>
-              </div>
+              ))}
+            </details>
+          </div>
+        </section>
 
-              {/* Official Credly Profile Card */}
-              <div className="credly-spotlight-card">
-                <div>
-                  <span className="credly-badge-tag">
-                    <Sparkles size={14} />
-                    <span>{t.education.credlyBanner.badge}</span>
-                  </span>
-                  <h3 className="credly-title" style={{ marginTop: '10px' }}>
-                    {t.education.credlyBanner.title}
-                  </h3>
-                  <p className="credly-desc" style={{ marginTop: '6px' }}>
-                    {t.education.credlyBanner.description}
-                  </p>
-                </div>
-
-                <div>
-                  <a
-                    href={profileInfo.credlyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="zzz-btn primary"
-                  >
-                    <Award size={18} />
-                    <span>{t.education.credlyBanner.buttonText}</span>
-                    <ExternalLink size={15} />
-                  </a>
-                </div>
-              </div>
+        <section id="credentials" className="band">
+          <div className="wrap">
+            <div className="section-heading" data-reveal>
+              <h2>{id ? 'Kredensial' : 'Credentials'}</h2>
+              <a className="text-link" href={profileInfo.credlyUrl} target="_blank" rel="noreferrer">
+                {id ? 'Profil Credly' : 'Credly profile'} <ArrowUpRight size={16} />
+              </a>
             </div>
-
-            <div className="certs-grid" data-reveal>
+            <div className="credentials-list">
               {featuredBadges.map((badge) => (
-                <article className="cert-card" key={badge.url}>
-                  <span className="cert-issuer">{badge.issuer}</span>
-                  <h4 className="cert-title">{badge.title}</h4>
-                  <a
-                    className="cert-verify"
-                    href={badge.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${lang === 'id' ? 'Verifikasi di Credly' : 'Verify on Credly'}: ${badge.title}`}
-                  >
-                    {lang === 'id' ? 'Verifikasi di Credly' : 'Verify on Credly'}
-                    <ExternalLink size={14} aria-hidden="true" />
+                <article className="credential" key={badge.url}>
+                  <p>{badge.issuer}</p>
+                  <h3>{badge.title}</h3>
+                  <a className="text-link cert-verify" href={badge.url} target="_blank" rel="noreferrer" aria-label={'Credly: ' + badge.title}>
+                    {id ? 'Verifikasi' : 'Verify credential'} <ArrowUpRight size={16} />
                   </a>
                 </article>
               ))}
@@ -498,68 +187,17 @@ export default function App() {
           </div>
         </section>
 
-        <section id="contact" className="contact-zzz-section">
-          {/* Giant Outlined Text Moving Left & Right in Background */}
-          <div className="contact-inner" data-reveal>
-            <h2 className="contact-giant-heading">{t.contact.title}</h2>
-            <p className="contact-subtitle">{t.contact.subtitle}</p>
-
-            <div className="contact-cards-grid">
-              {/* Email Card */}
-              <a href={`mailto:${profileInfo.email}`} className="contact-brutal-card">
-                <div className="contact-icon-square">
-                  <Mail size={24} />
-                </div>
-                <div className="contact-card-details">
-                  <span className="contact-card-label">{t.contact.emailLabel}</span>
-                  <span className="contact-card-value">{profileInfo.email}</span>
-                </div>
-              </a>
-
-              {/* Phone / WhatsApp Card */}
-              <a
-                href={profileInfo.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-brutal-card"
-              >
-                <div className="contact-icon-square">
-                  <Phone size={24} />
-                </div>
-                <div className="contact-card-details">
-                  <span className="contact-card-label">{t.contact.phoneLabel}</span>
-                  <span className="contact-card-value">{profileInfo.phoneDisplay}</span>
-                </div>
-              </a>
-
-              {/* Credly Official Link Card */}
-              <a
-                href={profileInfo.credlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-brutal-card"
-              >
-                <div className="contact-icon-square">
-                  <Award size={24} />
-                </div>
-                <div className="contact-card-details">
-                  <span className="contact-card-label">{t.contact.credlyLabel}</span>
-                  <span className="contact-card-value">credly.com/users/rey-kamadjaya</span>
-                </div>
-              </a>
+        <section id="contact" className="band contact">
+          <div className="wrap" data-reveal>
+            <h2>{id ? 'Kontak' : 'Contact'}</h2>
+            <div className="actions">
+              <a className="button primary" href={'mailto:' + profileInfo.email}><Mail size={17} /> {profileInfo.email}</a>
+              <a className="button" href={profileInfo.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={16} /></a>
             </div>
           </div>
         </section>
       </main>
-
-      {/* Footer (matches reference screenshot footer) */}
-      <footer className="zzz-footer">
-        <p>
-          © 2026 <strong>{profileInfo.shortName}</strong> ({profileInfo.fullName},{' '}
-          {profileInfo.degreeShort}). &nbsp;// {t.contact.footerNote}{' '}
-          <span className="heart">♥</span>
-        </p>
-      </footer>
-    </div>
+      <footer className="wrap footer">© 2026 {profileInfo.fullName}</footer>
+    </>
   );
 }
