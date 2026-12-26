@@ -97,7 +97,17 @@ details ul { padding-left: 20px; margin: 0 0 12px; }
 .skills-list p { padding-bottom: 12px; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 18px; }
 .credentials-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.credential { display: flex; flex-direction: column; align-items: start; padding: 16px 18px 8px; border: 1px solid var(--line); border-radius: 5px; }
+.credential {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 16px 18px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.credential-image { width: 72px; height: 72px; object-fit: contain; }
+.credential-info { display: flex; flex-direction: column; align-items: start; min-height: 100%; }
 .credential p { font-size: .85rem; margin-bottom: 6px; }
 .credential a { margin-top: auto; }
 .contact { background: var(--paper); }
@@ -115,4 +125,6 @@ details ul { padding-left: 20px; margin: 0 0 12px; }
   .project-meta { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: baseline; }
   .project-meta p { margin: 0; }
   .credentials-list { grid-template-columns: minmax(0, 1fr); }
+  .credential { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding-inline: 12px; }
+  .credential-image { width: 56px; height: 56px; }
 }

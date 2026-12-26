@@ -175,12 +175,29 @@ export default function App() {
             </div>
             <div className="credentials-list">
               {featuredBadges.map((badge) => (
-                <article className="credential" key={badge.url}>
-                  <p>{badge.issuer}</p>
-                  <h3>{badge.title}</h3>
-                  <a className="text-link cert-verify" href={badge.url} target="_blank" rel="noreferrer" aria-label={'Credly: ' + badge.title}>
-                    {id ? 'Verifikasi' : 'Verify credential'} <ArrowUpRight size={16} />
-                  </a>
+                <article className="credential" key={badge.url} data-reveal>
+                  <img
+                    className="credential-image"
+                    src={import.meta.env.BASE_URL + badge.image}
+                    alt=""
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="credential-info">
+                    <p>{badge.issuer}</p>
+                    <h3>{badge.title}</h3>
+                    <a
+                      className="text-link cert-verify"
+                      href={badge.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${id ? 'Verifikasi di Credly' : 'Verify on Credly'}: ${badge.title}`}
+                    >
+                      {id ? 'Verifikasi di Credly' : 'Verify on Credly'} <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>

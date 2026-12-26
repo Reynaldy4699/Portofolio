@@ -2,21 +2,25 @@ export const featuredBadges = [
   {
     title: 'AWS Partner: Agentic AI Essentials - Training Badge',
     issuer: 'Amazon Web Services Training and Certification',
+    image: 'badges/aws-agentic-ai.png',
     url: 'https://www.credly.com/badges/9469f52d-df2a-4539-abbb-10c439baee95',
   },
   {
     title: 'Google Cloud Computing Foundations Certificate',
     issuer: 'Google Cloud',
+    image: 'badges/google-cloud-foundations.png',
     url: 'https://www.credly.com/badges/31db7da4-4a28-4a13-ae52-7ac5c8be7de0',
   },
   {
     title: 'AI Applications',
     issuer: 'IBM SkillsBuild',
+    image: 'badges/ibm-ai-applications.png',
     url: 'https://www.credly.com/badges/4a900dac-ee37-47fd-a30e-7e5651cb523e',
   },
   {
     title: 'Google Cloud Cybersecurity Certificate',
     issuer: 'Google Cloud',
+    image: 'badges/google-cloud-cybersecurity.png',
     url: 'https://www.credly.com/badges/f581cf2d-b5b5-467c-b909-775d754f81b9',
   },
 ];
